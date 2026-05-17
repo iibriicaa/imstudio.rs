@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- OSNOVNI SEO -->
+    <title>IM.STUDIO.RS | QR Meniji • Katalozi • Vizit Kartice • Besplatno idejno rešenje</title>
+    <meta name="description" content="IM.STUDIO.RS - Profesionalna izrada QR menija, kataloga, flajera i vizit kartica. 150+ zadovoljnih klijenata. Besplatno idejno rešenje.">
+    <meta name="keywords" content="qr meni, izrada qr menija, digitalni meni, dizajn kataloga, izrada vizit kartica, flajeri, im studio, dizajn novi pazar, im.studio.rs">
+    <meta name="author" content="IM.STUDIO.RS">
+    <meta name="robots" content="index, follow">
+
+    <!-- OPEN GRAPH (ZA DELJENJE NA VIBER, WHATSAPP, FACEBOOK, INSTAGRAM) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://im.studio.rs/">
+    <meta property="og:title" content="IM.STUDIO.RS | Digitalni i Print Dizajn">
+    <meta property="og:description" content="Profesionalna izrada QR menija, kataloga, flajera i vizit kartica. Podignite vaš brend na viši nivo uz besplatno idejno rešenje!">
+    <meta property="og:image" content="https://im.studio.rs/baner.jpg">
+
+    <!-- TWITTER CARDS -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://im.studio.rs/">
+    <meta name="twitter:title" content="IM.STUDIO.RS | Digitalni i Print Dizajn">
+    <meta name="twitter:description" content="Profesionalna izrada QR menija, kataloga i vizit kartica. Zatražite besplatno idejno rešenje.">
+    <meta name="twitter:image" content="https://im.studio.rs/baner.jpg">
+
+    <!-- FAVICON (Vaša ikonica u tabu pretraživača) -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="baner.jpg">
+    <link rel="apple-touch-icon" href="baner.jpg">
+
+    <!-- BOJA ADRESNE TRAKE NA MOBILNIM UREĐAJIMA -->
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- GOOGLE STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "IM.STUDIO.RS",
+      "url": "https://im.studio.rs",
+      "image": "https://im.studio.rs/baner.jpg",
+      "description": "Profesionalna izrada QR menija, digitalnih i štampanih kataloga, flajera i vizit kartica.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "RS"
+      },
+      "sameAs": [
+        "https://instagram.com/im.studio.rs"
+      ]
+    }
+    </script>
+
+    <!-- FONTOVI I STILOVI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0f172a; --secondary: #1e293b;
+            --light: #ffffff; --text-dark: #0f172a; --text-gray: #475569; --text-light-gray: #94a3b8;
+            --accent: #e2e8f0; --border: rgba(226, 232, 240, 0.8);
+            --instagram: #E1306C;
+            --green: #10B981; 
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            --glow: 0 0 20px rgba(225, 48, 108, 0.15);
+        }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body { font-family: 'Inter', sans-serif; background: #fafafa; color: var(--text-dark); overflow-x: hidden; line-height: 1.7; }
+        
+        /* ZAKLJUČAVANJE SKROLOVANJA DOK TRAJE VIDEO */
+        body.intro-active { overflow: hidden; height: 100vh; }
+        
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ====== EKRAN ZA UČITAVANJE (VIDEO INTRO) ====== */
+        .loading-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s; }
+        .loading-screen.hidden { opacity: 0; visibility: hidden; }
+        .loading-video { width: 100%; height: 100%; object-fit: cover; } 
+        @media (min-width: 768px) {
+            .loading-video { object-fit: contain; } /* Na kompjuteru čuva originalni izgled i odnos stranica */
+        }
+        
+        /* SAJT JE NEVIDLJIV DOK SE VIDEO NE ZAVRŠI */
+        .main-container { opacity: 0; transition: opacity 0.8s ease-in-out; pointer-events: none; }
+        .main-container.visible { opacity: 1; pointer-events: auto; }
+
+        /* ===== NAV (Glassmorphism pojačan) ===== */
+        .nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.3); }
+        .nav.scrolled { padding: 12px 40px; background: rgba(255, 255, 255, 0.85); box-shadow: var(--shadow-sm); border-bottom: 1px solid var(--border); }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; box-shadow: var(--shadow-sm); overflow: hidden; flex-shrink: 0; }
+        .logo-text { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo-text span { color: #E1306C; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { color: var(--text-gray); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: #E1306C; transition: 0.3s; border-radius: 2px; }
+        .nav-links a:hover { color: var(--text-dark); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { padding: 12px 26px; background: var(--primary); border: none; border-radius: 50px; color: white; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; box-shadow: var(--shadow-sm); }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25); background: #1e293b; }
+        
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-dark); font-size: 1.8rem; cursor: pointer; }
+        .mobile-menu { display: none; position: fixed; top: 0; right: 0; width: 300px; height: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); z-index: 999; padding: 30px; border-left: 1px solid var(--border); box-shadow: -10px 0 40px rgba(0,0,0,0.1); transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mobile-menu.active { display: block; transform: translateX(0); }
+        .mobile-menu a { display: block; color: var(--text-dark); text-decoration: none; padding: 16px 0; font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid var(--border); }
+        .mobile-menu-close { background: none; border: none; color: var(--text-dark); font-size: 1.8rem; cursor: pointer; margin-bottom: 30px; }
+
+        /* ===== SEKCIJE ===== */
+        section { padding: 100px 30px; max-width: 1250px; margin: 0 auto; position: relative; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag { display: inline-block; padding: 6px 16px; background: white; border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: 50px; font-size: 0.75rem; font-weight: 700; color: #E1306C; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+        .section-title { font-size: 3rem; font-weight: 900; margin-bottom: 12px; color: var(--text-dark); letter-spacing: -1px; }
+        .gradient-text { background: linear-gradient(90deg, #1a1a2e, #E1306C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* ===== HERO ===== */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 30px 60px; text-align: center; position: relative; overflow: hidden; }
+        
+        .hero-bg-blob-1 { position: absolute; top: 10%; left: 10%; width: 400px; height: 400px; background: rgba(225, 48, 108, 0.15); filter: blur(80px); border-radius: 50%; animation: float 10s ease-in-out infinite; z-index: -1; }
+        .hero-bg-blob-2 { position: absolute; bottom: 10%; right: 10%; width: 500px; height: 500px; background: rgba(16, 185, 129, 0.1); filter: blur(100px); border-radius: 50%; animation: float 12s ease-in-out infinite reverse; z-index: -1; }
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 33% { transform: translate(30px, -50px) scale(1.1); } 66% { transform: translate(-20px, 20px) scale(0.9); } 100% { transform: translate(0, 0) scale(1); } }
+
+        .hero-content { max-width: 850px; position: relative; z-index: 1; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); box-shadow: var(--shadow-sm); border-radius: 50px; font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 30px; }
+        .hero-badge span { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; box-shadow: 0 0 10px var(--green); }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+        
+        .hero-title { font-size: 4.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 25px; color: var(--text-dark); letter-spacing: -2px; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 40px; line-height: 1.8; font-weight: 400; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-subtitle b { color: var(--text-dark); font-weight: 700; }
+        
+        .free-badge { display: inline-flex; align-items: center; gap: 15px; padding: 18px 30px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 1); border-radius: 20px; margin-bottom: 40px; box-shadow: var(--shadow-md), inset 0 0 20px rgba(255,255,255,0.5); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .free-badge:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-xl), 0 0 30px rgba(16, 185, 129, 0.2); }
+        .free-badge-icon { font-size: 2.5rem; display: inline-block; animation: bulbGlow 2s ease-in-out infinite alternate; transform-origin: bottom center; }
+        
+        @keyframes bulbGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.4)); transform: scale(1) rotate(-3deg); }
+            100% { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.9)); transform: scale(1.1) rotate(3deg); }
+        }
+        
+        .free-badge-text { text-align: left; }
+        .free-badge-text strong { font-size: 1.2rem; color: var(--text-dark); display: block; font-weight: 800; letter-spacing: -0.5px; }
+        .free-badge-text span { font-size: 0.9rem; color: var(--green); font-weight: 600; }
+
+        .btn-primary { padding: 16px 36px; background: var(--primary); border: none; border-radius: 50px; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3); background: #1e293b; }
+        .btn-outline { padding: 16px 36px; background: rgba(255,255,255,0.5); backdrop-filter: blur(10px); border: 2px solid var(--border); border-radius: 50px; color: var(--text-dark); font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-outline:hover { background: white; border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+        /* ===== USLUGE ===== */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { background: white; border: 1px solid var(--border); border-radius: 24px; padding: 40px 30px; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; z-index: 1; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, transparent, rgba(225, 48, 108, 0.03)); z-index: -1; opacity: 0; transition: 0.4s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-xl); border-color: rgba(225, 48, 108, 0.2); }
+        .service-card:hover::before { opacity: 1; }
+        .service-card h3 { font-size: 1.3rem; font-weight: 800; margin: 20px 0 10px; color: var(--text-dark); letter-spacing: -0.5px; }
+        .service-card p { color: var(--text-gray); font-size: 0.95rem; line-height: 1.7; }
+        .service-icon { font-size: 2.8rem; display: inline-block; transition: 0.4s; }
+        .service-card:hover .service-icon { transform: scale(1.1) rotate(5deg); }
+
+        /* ===== CENOVNIK ===== */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .pricing-card { background: white; border: 1px solid var(--border); border-radius: 24px; padding: 40px 30px; text-align: center; transition: all 0.4s ease; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-xl); }
+        .pricing-card.featured { border-color: var(--primary); border-width: 2px; box-shadow: var(--shadow-md); transform: scale(1.02); }
+        .pricing-card.featured:hover { transform: scale(1.02) translateY(-10px); box-shadow: var(--shadow-xl); }
+        .popular-badge { display: inline-block; padding: 6px 18px; background: linear-gradient(90deg, #1a1a2e, #E1306C); border-radius: 50px; font-size: 0.75rem; font-weight: 800; color: white; margin-bottom: 20px; letter-spacing: 1px; box-shadow: var(--glow); }
+        .pricing-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); margin-bottom: 15px; }
+        .pricing-amount { font-size: 3rem; font-weight: 900; color: var(--text-dark); letter-spacing: -1px; }
+        .pricing-currency { font-size: 1.1rem; color: var(--text-gray); font-weight: 600; }
+        .pricing-features { list-style: none; text-align: left; margin: 25px 0; border-top: 1px solid var(--border); padding-top: 25px; }
+        .pricing-features li { padding: 8px 0; font-size: 0.95rem; color: var(--text-gray); display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .pricing-cta { display: block; padding: 14px; background: white; border: 2px solid var(--border); border-radius: 12px; color: var(--text-dark); font-weight: 700; font-size: 1rem; text-decoration: none; text-align: center; transition: all 0.3s; }
+        .pricing-cta:hover { background: #f8fafc; border-color: var(--text-dark); transform: translateY(-2px); }
+        .pricing-cta.primary { background: var(--primary); color: white; border: none; box-shadow: 0 10px 20px rgba(15,23,42,0.15); }
+        .pricing-cta.primary:hover { background: #1e293b; box-shadow: 0 15px 30px rgba(15,23,42,0.25); }
+
+        /* ===== UTISCI ===== */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .testimonial-card { background: white; border: 1px solid var(--border); border-radius: 24px; padding: 40px; box-shadow: var(--shadow-sm); transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .testimonial-stars { color: #f59e0b; font-size: 1.2rem; margin-bottom: 15px; letter-spacing: 2px; }
+        .testimonial-text { font-style: italic; color: var(--text-dark); font-size: 1.05rem; margin-bottom: 20px; line-height: 1.7; }
+        .testimonial-author { color: var(--text-gray); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 15px; }
+        .testimonial-author b { color: var(--text-dark); font-weight: 700; font-size: 1rem; }
+
+        /* ===== KONTAKT ===== */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .contact-info h2 { font-size: 3rem; font-weight: 900; margin-bottom: 20px; color: var(--text-dark); letter-spacing: -1px; }
+        .contact-info p { color: var(--text-gray); margin-bottom: 35px; font-size: 1.1rem; }
+        .contact-feature { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; color: var(--text-dark); font-weight: 600; font-size: 1.05rem; }
+        .contact-feature-icon { font-size: 1.5rem; width: 45px; height: 45px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+        
+        .contact-form-card { background: white; border: 1px solid var(--border); border-radius: 24px; padding: 40px; box-shadow: var(--shadow-xl); position: relative; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-dark); font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 14px 18px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; color: var(--text-dark); font-size: 1rem; font-family: 'Inter', sans-serif; outline: none; transition: all 0.3s; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(15,23,42,0.05); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 16px; background: var(--primary); border: none; border-radius: 12px; color: white; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 20px rgba(15,23,42,0.15); }
+        .submit-btn:hover { background: #1e293b; box-shadow: 0 15px 30px rgba(15,23,42,0.25); transform: translateY(-2px); }
+        .form-success { display: none; text-align: center; padding: 40px 20px; }
+        .form-success.show { display: block; animation: fadeUp 0.5s ease; }
+        @keyframes fadeUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+        /* ===== FOOTER ===== */
+        .footer { text-align: center; padding: 40px 30px; border-top: 1px solid var(--border); color: var(--text-gray); font-size: 0.95rem; background: white; font-weight: 500; }
+        .footer a { color: #E1306C; text-decoration: none; font-weight: 700; transition: 0.3s; }
+        .footer a:hover { color: var(--primary); }
+
+        /* ===== IG CHAT ===== */
+        .ig-chat { position: fixed; bottom: 30px; right: 30px; z-index: 998; }
+        .ig-chat-btn { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(225,48,108,0.4); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .ig-chat-btn:hover { transform: scale(1.15) rotate(-10deg); }
+        .ig-chat-btn svg { width: 30px; height: 30px; fill: white; }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top { position: fixed; bottom: 105px; right: 30px; z-index: 997; width: 45px; height: 45px; border-radius: 50%; background: white; border: 1px solid var(--border); box-shadow: var(--shadow-md); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--primary); opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .back-to-top:hover { background: var(--primary); color: white; transform: translateY(-5px); }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+
+        @media (max-width: 992px) {
+            .hero-title { font-size: 3.5rem; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding: 140px 20px 60px; }
+            .hero-title { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .services-grid, .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            section { padding: 70px 20px; }
+            .back-to-top { bottom: 95px; right: 20px; }
+            .ig-chat { bottom: 20px; right: 20px; }
+            .ig-chat-btn { width: 55px; height: 55px; }
+        }
+    </style>
+</head>
+
+<!-- body.intro-active sprečava skrolovanje sve dok se animacija ne završi -->
+<body class="intro-active">
+    
+    <!-- ===== LOADER (VIDEO ANIMACIJA) ===== -->
+    <div class="loading-screen" id="loadingScreen">
+        <!-- Zvuk je ugašen (muted) jer pretraživači blokiraju automatsko puštanje zvuka. -->
+        <video id="introVideo" autoplay muted playsinline preload="auto" class="loading-video">
+            <!-- PUNO IME VAŠEG VIDEA -->
+            <source src="0517.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+    <!-- Sajt je potpuno "isključen" dok se video ne završi -->
+    <div class="main-container" id="mainContainer">
+        <nav class="nav" id="nav">
+            <a href="#pocetna" class="logo">
+                <div class="logo-icon">
+                    <!-- Precizni SVG Logo -->
+                    <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#E5C06B"/>
+                                <stop offset="25%" stop-color="#FDF0A6"/>
+                                <stop offset="50%" stop-color="#D4AF37"/>
+                                <stop offset="75%" stop-color="#FDF0A6"/>
+                                <stop offset="100%" stop-color="#AA771C"/>
+                            </linearGradient>
+                            <radialGradient id="bgNav" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#1a1a1a"/>
+                                <stop offset="100%" stop-color="#000000"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="48" fill="url(#bgNav)" stroke="url(#goldNav)" stroke-width="2.5"/>
+                        <polygon points="25,58 25,25 43,39 43,49 37,44 37,58" fill="url(#goldNav)"/>
+                        <polygon points="75,58 75,25 57,39 57,49 63,44 63,58" fill="url(#goldNav)"/>
+                        <rect x="46" y="25" width="8" height="12" fill="url(#goldNav)"/>
+                        <rect x="46" y="41" width="8" height="17" fill="url(#goldNav)"/>
+                        <text x="50" y="76" font-family="'Times New Roman', Georgia, serif" font-weight="bold" font-size="12" fill="url(#goldNav)" text-anchor="middle" letter-spacing="1">STUDIO</text>
+                    </svg>
+                </div>
+                <div class="logo-text">IM.<span>STUDIO</span>.RS</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#pocetna">Početna</a></li>
+                <li><a href="#services">Usluge</a></li>
+                <li><a href="#pricing">Cenovnik</a></li>
+                <li><a href="#testimonials">Utisci</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <button class="nav-cta" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">Zatraži Ponudu</button>
+        </nav>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+            <a href="#pocetna" onclick="toggleMobileMenu()">Početna</a>
+            <a href="#services" onclick="toggleMobileMenu()">Usluge</a>
+            <a href="#pricing" onclick="toggleMobileMenu()">Cenovnik</a>
+            <a href="#testimonials" onclick="toggleMobileMenu()">Utisci</a>
+            <a href="#contactSection" onclick="toggleMobileMenu()" style="color: #E1306C;">Zatraži Ponudu</a>
+        </div>
+
+        <section class="hero" id="pocetna">
+            <div class="hero-bg-blob-1"></div>
+            <div class="hero-bg-blob-2"></div>
+            <div class="hero-content reveal">
+                <div class="hero-badge"><span></span> Dostupni za nove projekte</div>
+                <h1 class="hero-title">Vaš posao<br><span class="gradient-text">naš digitalni potpis.</span></h1>
+                <p class="hero-subtitle">Podignite svoj brend na viši nivo. <b>Profesionalna izrada</b> QR menija, digitalnih kataloga, flajera i premium vizit kartica.</p>
+                <div class="free-badge reveal reveal-delay-1">
+                    <div class="free-badge-icon">💡</div>
+                    <div class="free-badge-text">
+                        <strong>BESPLATNO IDEJNO REŠENJE</strong>
+                        <span>za sve nove klijente</span>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-2" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                    <a href="#services" class="btn-primary">Naše Usluge ↓</a>
+                    <a href="#contactSection" class="btn-outline">Započni Projekat</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="section-header reveal">
+                <span class="section-tag">Usluge</span>
+                <h2 class="section-title">Sve na <span class="gradient-text">jednom mestu</span></h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1"><div class="service-icon">📱</div><h3>QR Code Meni</h3><p>Gosti skeniraju telefonom i odmah vide meni. Bez kontakta, bez aplikacija. Brzo i moderno.</p></div>
+                <div class="service-card reveal reveal-delay-2"><div class="service-icon">🔗</div><h3>Digitalni Katalozi</h3><p>Interaktivni katalozi za mobilne uređaje, idealni za slanje klijentima putem poruka, WhatsApp-a i mejla.</p></div>
+                <div class="service-card reveal reveal-delay-3"><div class="service-icon">📖</div><h3>Štampani Katalozi</h3><p>Premium magazinski dizajn sa visokokvalitetnom pripremom za štampu i savršenim prelomom.</p></div>
+                <div class="service-card reveal reveal-delay-1"><div class="service-icon">📡</div><h3>NFC Tehnologija</h3><p>NFC tagovi i pametne vizit kartice - jedan dodir telefonom i sve informacije su prosleđene.</p></div>
+                <div class="service-card reveal reveal-delay-2"><div class="service-icon">📄</div><h3>Flajeri i Plakati</h3><p>Kreativni materijali koji privlače pažnju. Brza izrada i najviši standardi štampe.</p></div>
+                <div class="service-card reveal reveal-delay-3"><div class="service-icon">💳</div><h3>Vizit Kartice</h3><p>Premium izrada. Jednostrano, obostrano, reljefno ili sa zlatotiskom - vi birate.</p></div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="section-header reveal">
+                <span class="section-tag">Investicija</span>
+                <h2 class="section-title">Transparentne <span class="gradient-text">cene</span></h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal reveal-delay-1">
+                    <div style="font-size:2.5rem;margin-bottom:15px;">📄</div>
+                    <h3>Dizajn Flajera / Plakata</h3>
+                    <div><span class="pricing-currency">RSD</span> <span class="pricing-amount">1.000</span></div>
+                    <ul class="pricing-features">
+                        <li>✅ 1 Koncept dizajna</li>
+                        <li>✅ Priprema za štampu</li>
+                        <li>✅ 2 Besplatne revizije</li>
+                    </ul>
+                    <a href="#contactSection" class="pricing-cta">Naruči Dizajn</a>
+                </div>
+                
+                <div class="pricing-card featured reveal reveal-delay-2">
+                    <div class="popular-badge">NAJTRAŽENIJE</div>
+                    <div style="font-size:2.5rem;margin-bottom:15px;">📋</div>
+                    <h3>Dizajn Karti Pića / Menija</h3>
+                    <div><span class="pricing-currency">RSD</span> <span class="pricing-amount">4.000</span></div>
+                    <ul class="pricing-features">
+                        <li>✅ Moderan i unikatan dizajn</li>
+                        <li>✅ QR Kod integracija (gratis)</li>
+                        <li>✅ Svi izvorni fajlovi</li>
+                        <li>✅ Priprema za štampu</li>
+                    </ul>
+                    <a href="#contactSection" class="pricing-cta primary">Naruči Dizajn</a>
+                </div>
+                
+                <div class="pricing-card reveal reveal-delay-3">
+                    <div style="font-size:2.5rem;margin-bottom:15px;">📚</div>
+                    <h3>Dizajn Kataloga (do 15 str)</h3>
+                    <div><span class="pricing-currency">RSD</span> <span class="pricing-amount">5.000</span></div>
+                    <ul class="pricing-features">
+                        <li>✅ Profesional prelom (Layout)</li>
+                        <li>✅ Prilagođeno za ekrane (PDF)</li>
+                        <li>✅ Priprema za štampu</li>
+                    </ul>
+                    <a href="#contactSection" class="pricing-cta">Naruči Dizajn</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" style="background-color: white; border-radius: 40px; margin-bottom: 50px;">
+            <div class="section-header reveal">
+                <span class="section-tag">Utisci</span>
+                <h2 class="section-title">Šta kažu <span class="gradient-text">klijenti</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"QR meni je iznad svih očekivanja! Gosti su oduševljeni dizajnom i brzinom učitavanja."</p>
+                    <p class="testimonial-author"><b>Marko P.</b> — Restoran "Harmonija"</p>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-1">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Dizajn štampanog menija je savršen, a kvalitet pripreme vrhunski. Definitivno nastavljamo saradnju."</p>
+                    <p class="testimonial-author"><b>Jelena M.</b> — Caffe Lounge</p>
+                </div>
+                <div class="testimonial-card reveal reveal-delay-2">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Flajeri i vizit kartice za naš novi lokal su ispali fenomenalno. Sve preporuke za ovaj tim!"</p>
+                    <p class="testimonial-author"><b>Amina K.</b> — Restoran "Bosfor"</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contactSection">
+            <div class="contact-wrapper">
+                <div class="contact-info reveal">
+                    <h2>Započnimo <span class="gradient-text">projekat.</span></h2>
+                    <p>Pošaljite nam upit i odgovorićemo sa konkretnom ponudom u najkraćem roku.</p>
+                    <div class="contact-feature"><span class="contact-feature-icon">⚡</span> Odgovor u roku od 24h</div>
+                    <div class="contact-feature"><span class="contact-feature-icon">🎯</span> Personalizovan pristup</div>
+                    <div class="contact-feature"><span class="contact-feature-icon">💎</span> Vrhunski kvalitet izrade</div>
+                </div>
+                <div class="contact-form-card reveal reveal-delay-1">
+                    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="5646ae86-c370-48f7-8aad-c15695c03cb7">
+                        <input type="hidden" name="subject" value="IM.STUDIO.RS - Novi upit">
+                        <div class="form-group"><label>Ime i prezime / Ime firme *</label><input type="text" name="name" required></div>
+                        <div class="form-group"><label>Email *</label><input type="email" name="email" required></div>
+                        <div class="form-group">
+                            <label>Usluga koja vas zanima</label>
+                            <select name="Usluga">
+                                <option>Dizajn Menija / Karte pića</option>
+                                <option>Izrada QR Menija</option>
+                                <option>Izrada Kataloga</option>
+                                <option>Dizajn Flajera / Plakata</option>
+                                <option>Vizit Kartice</option>
+                                <option>Kombinacija više usluga</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Detalji projekta *</label><textarea name="message" placeholder="Opišite nam ukratko šta vam je potrebno..." required></textarea></div>
+                        <button type="submit" class="submit-btn" id="submitBtn">Pošaljite Upit</button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: var(--green);">✅ Uspešno poslato!</h3>
+                        <p style="color:var(--text-gray);">Kontaktiraćemo vas u najkraćem roku sa ponudom.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 IM.STUDIO.RS — Crafted with style. <br><br> Pratite nas: <a href="https://instagram.com/im.studio.rs" target="_blank">@im.studio.rs</a></p>
+        </footer>
+    </div>
+
+    <div class="ig-chat reveal reveal-delay-3">
+        <a href="https://instagram.com/im.studio.rs" target="_blank" class="ig-chat-btn" title="Pišite nam">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+    </div>
+
+    <script>
+        // Animacije prilikom skrolanja
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // UČITAVANJE (VIDEO INTRO)
+        window.addEventListener('load', () => {
+            const video = document.getElementById('introVideo');
+            
+            const hideLoader = () => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                
+                // SKIDANJE ZAKLJUČAVANJA SKROLA
+                document.body.classList.remove('intro-active');
+                
+                document.getElementById('mainContainer').classList.add('visible');
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            };
+
+            if (video) {
+                // FORSIRANO obaranje tona
+                video.muted = true;
+                video.defaultMuted = true;
+                
+                // Osiguravamo da se video skloni ako izbaci grešku prilikom pronalaska fajla
+                video.addEventListener('error', () => {
+                    console.log("Video nije pronađen na lokaciji.");
+                    hideLoader();
+                }, true);
+
+                // Pokušaj puštanja
+                let playPromise = video.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Autoplay blokiran na kompjuteru. Fallback aktiviran.");
+                        // Ako kompjuter blokira, sajt ce se ucitati ranije
+                        setTimeout(hideLoader, 1500); 
+                    });
+                }
+
+                // KADA SE VIDEO ZAVRŠI, SKLONI GA I PRIKAŽI SAJT
+                video.onended = hideLoader;
+                
+                // Sigurnosni 'fallback' - ako se video zaglavi iz bilo kog razloga
+                setTimeout(hideLoader, 8000);
+            } else {
+                setTimeout(hideLoader, 1500);
+            }
+        });
+
+        // Sticky navigacija i Back to Top dugme
+        const nav = document.getElementById('nav');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        }, {passive: true});
+
+        // Mobilni meni
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Slanje forme (Web3Forms API)
+        const cf = document.getElementById('contactForm'), fs = document.getElementById('formSuccess'), sb = document.getElementById('submitBtn');
+        if (cf) {
+            cf.addEventListener('submit', function(e) {
+                e.preventDefault();
+                sb.disabled = true; sb.textContent = '⏳ Slanje...';
+                fetch(this.action, {method: 'POST', body: new FormData(this)})
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.success) { cf.style.display = 'none'; fs.classList.add('show'); }
+                        else alert('Došlo je do greške. Pišite nam na Instagramu @im.studio.rs');
+                    })
+                    .catch(() => alert('Došlo je do greške. Pišite nam na Instagramu @im.studio.rs'))
+                    .finally(() => { sb.disabled = false; sb.textContent = 'Pošaljite Upit'; });
+            });
+        }
+
+        // Glatko skrolanje do sekcija
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href === '#') return;
+                const t = document.querySelector(href);
+                if (t) { 
+                    e.preventDefault(); 
+                    t.scrollIntoView({behavior: 'smooth'}); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
